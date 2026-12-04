@@ -29,7 +29,7 @@ enough (any shell): `alias sandbox='<repo>/bin/sandbox'`. The `guard-*` aliases 
 `shell/sandbox.zsh`; without it use the full commands.
 
 First go into your clone of this repo (replace `<repo>` with its folder, for example
-`~/github/agenticDraft/job-test-sandbox`). The full commands below run from there:
+`~/github/agenticDraft/docker-test-sandbox`). The full commands below run from there:
 
 ```bash
 cd <repo>
@@ -71,7 +71,7 @@ If Claude Code's `!` does not know `guard-on`, use the full command:
 ! mv .claude/settings.json .claude/settings.json.off   # guard off
 ```
 
-**Where am I?** `🛡 GUARD ON · MAC · job-test-sandbox` in the prompt → the Mac, guard on: never run
+**Where am I?** `🛡 GUARD ON · MAC · docker-test-sandbox` in the prompt → the Mac, guard on: never run
 test code here. The shield shows only while the guard is on; a red `GUARD OFF · MAC · ...` without
 the shield means it is off: run `guard-on` before you work on a test (the label updates on the
 next prompt).
@@ -116,7 +116,7 @@ A public repo also works as 💬 "new test firma https://github.com/firma/test.g
 **3. (Claude) Scan** — start Claude here, never in a test folder:
 
 ```bash
-cd ~/github/agenticDraft/job-test-sandbox && claude
+cd ~/github/agenticDraft/docker-test-sandbox && claude
 ```
 
 💬 "scan firma" → Claude reads the code inside the sandbox (no network, read-only) and writes

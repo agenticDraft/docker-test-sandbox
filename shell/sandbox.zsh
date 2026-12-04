@@ -1,12 +1,12 @@
 # Job test sandbox: Mac shell guard (spec: Guardrails / Layer 3).
 # Load it from ~/.zshrc AFTER oh-my-zsh:
-#   source ~/github/agenticDraft/job-test-sandbox/shell/sandbox.zsh
+#   source ~/github/agenticDraft/docker-test-sandbox/shell/sandbox.zsh
 # It guards against mistakes, not attacks: `command docker ...` bypasses it on purpose.
 
 typeset -g JTS_ROOT="${${(%):-%x}:A:h:h}"
 # Prompt label inside this repo. The shield appears only while the guard is on.
-typeset -g _JTS_MARK_ON='%F{yellow}🛡 GUARD ON · MAC · job-test-sandbox%f '
-typeset -g _JTS_MARK_OFF='%F{red}GUARD OFF · MAC · job-test-sandbox%f '
+typeset -g _JTS_MARK_ON='%F{yellow}🛡 GUARD ON · MAC · docker-test-sandbox%f '
+typeset -g _JTS_MARK_OFF='%F{red}GUARD OFF · MAC · docker-test-sandbox%f '
 
 # Claude Code's `!` and Bash shells replay a snapshot that keeps functions but drops shell
 # variables and every function named `_x...`. So the guards read the repo path from a
