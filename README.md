@@ -28,7 +28,7 @@ you trust with the step.
 
 Two things hold in all three. The test's code never runs on the Mac. And Claude starts in this
 repo, never inside a test folder, with the guard on (`guard-status` must say `GUARD IS ON`). The
-prompt tells you where you are: `🛡 GUARD ON · MAC · job-test-sandbox` is the Mac,
+prompt tells you where you are: `🛡 GUARD ON · MAC · docker-test-sandbox` is the Mac,
 `🧪 SANDBOX <firm>` on orange is the container. Step by step: USER-GUIDE.md.
 
 ### How Claude works with the container
@@ -77,6 +77,40 @@ guardrails and accepted risks on one page).
 > `docs/superpowers/plans/2026-10-01-sandbox-ux.md` (Phase 6) passed, except `npm rebuild`
 > (needs a project with esbuild).
 
+## Checking a USB flash drive
+
+An unknown flash drive is untrusted too. Mounting it on macOS runs nothing (no autorun); the
+danger is opening, previewing or running what is on it. So the check reads names and
+attributes only, and the drive is mounted read-only first. Claude does not touch the drive:
+the guard refuses paths outside this repo (`/Volumes/...`), so **you** type each command with
+the `!` prefix in Claude Code (or in a plain Mac terminal, without the `!`) and Claude reads
+the output. Say "scan the flash drive" and Claude walks you through it (skill `flash-drive-scan`).
+
+1. `diskutil list external` — find the disk. `disk4` is the whole stick, `disk4s1` its
+   partition, and the name on that row (`aki`) is the volume label that shows up as
+   `/Volumes/aki`. One drive, two names. The TYPE column can mislead: NTFS and exFAT share
+   one partition type.
+2. `diskutil unmountDisk /dev/disk4`, then `diskutil mountDisk readOnly /dev/disk4`.
+3. `mount | grep disk4` — the flags must say `read-only`. If not, stop and redo step 2.
+4. `ls -laR /Volumes/<label>` — look for `.app .command .sh .scr .exe .jar .lnk .dmg .pkg`,
+   `autorun.inf`, double extensions (`invoice.pdf.exe`) and unexpected hidden files. Normal:
+   `._<name>` stubs, `.Spotlight-V100`, `.fseventsd`, `.Trashes`, `System Volume Information`.
+5. `xattr -l /Volumes/<label>/<file>` — shows which app downloaded a file
+   (`com.apple.quarantine`) and from where (`kMDItemWhereFroms`). It reads attributes only,
+   not the file. A plausible origin lowers the risk; it does not prove the file safe.
+6. Claude gives a verdict in chat: `Green`, `Question` or `Red`, with reasons.
+
+Do not open anything from the drive in Finder, Quick Look, Preview, Word or an unzip tool. A
+`.docx` is a zip; a PDF can carry an exploit. A read-only mount does not stop a device that
+pretends to be a keyboard (BadUSB): on Apple Silicon click **Don't Allow** on the "Allow
+accessory to connect?" prompt for a drive you did not expect. Eject with
+`diskutil unmountDisk /dev/disk4`.
+
+Not yet verified: an offline ClamAV scan in a `--network none` container. Its image, flags and
+signature database have not been checked against docs.clamav.net, and a scanner with an empty
+database reports everything as clean. Until then a Green verdict means "nothing suspicious in
+the names, sizes and origins", not "no malware".
+
 ## Documents
 
 - `FIRST-INSTALLATION.md` — one-time setup and its verification.
@@ -102,13 +136,13 @@ the box it runs in.**
 ```
  Mac (host)                                  OrbStack Linux VM
  ─────────────                               ─────────────────────────────────────────
- job-test-sandbox/ (this repo)               image  job-sandbox:base   (never modified)
+ docker-test-sandbox/ (this repo)               image  job-sandbox:base   (never modified)
    boilerplate/Dockerfile ── build once ──▶        │
    bin/sandbox                                     ├─▶ volume   jt-<firm>   (the test's code)
    work/<firm>/scan.md ◀── text only ──┐           │
    work/<firm>/out/    ◀── export ─────┤           ├─▶ container jt-<firm>  (work: code-server)
                                        │           │
- Claude Code (in job-test-sandbox)     │           └─▶ throwaway container  (scan: --network none,
+ Claude Code (in docker-test-sandbox)     │           └─▶ throwaway container  (scan: --network none,
    reads only through sandbox scan ─┘                                         volume mounted :ro)
  Browser ── 127.0.0.1:8443 (code-server), 127.0.0.1:5173 (the app) ──▶ container jt-<firm>
 ```

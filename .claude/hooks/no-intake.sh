@@ -11,7 +11,7 @@ cmd="$(jq -r '.tool_input.command // empty' <<<"$input")"
 root="${CLAUDE_PROJECT_DIR:-$(jq -r '.cwd // empty' <<<"$input")}"
 
 deny() {
-  echo "Blocked by the job-test-sandbox intake rule: $* Test code goes only into a Docker volume: bin/sandbox new <firm> <https-url|zip>." >&2
+  echo "Blocked by the docker-test-sandbox intake rule: $* Test code goes only into a Docker volume: bin/sandbox new <firm> <https-url|zip>." >&2
   exit 2
 }
 

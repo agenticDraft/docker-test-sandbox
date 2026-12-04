@@ -72,13 +72,13 @@ extensions you allowed in incognito.
 ## Task 5 — Load the Mac shell guard
 
 **Who:** 🖥 you (`open -t ~/.zshrc`). Claude may not edit files outside this repo. Then open a
-new terminal and check: `cd ~/github/agenticDraft/job-test-sandbox` shows
-`🛡 GUARD ON · MAC · job-test-sandbox` on the prompt, and `sandbox status` answers.
+new terminal and check: `cd ~/github/agenticDraft/docker-test-sandbox` shows
+`🛡 GUARD ON · MAC · docker-test-sandbox` on the prompt, and `sandbox status` answers.
 
 Add one line to `~/.zshrc`, **after** oh-my-zsh is loaded:
 
 ```bash
-source ~/github/agenticDraft/job-test-sandbox/shell/sandbox.zsh
+source ~/github/agenticDraft/docker-test-sandbox/shell/sandbox.zsh
 ```
 
 It defines a `sandbox` function (so the command works from any directory), `guard-on` /
@@ -87,8 +87,8 @@ wrapper that switches the guard on before Claude Code starts in this repo, and a
 wrapper that only looks at `docker run|create` calls naming `jt-` or `job-sandbox`; every
 other `docker` call passes through unchanged. Inside this repo it blocks `git clone`, `unzip`
 and `open` of an archive (override: `command git clone …`), and puts a guard label on the
-prompt while you are in this repo: `🛡 GUARD ON · MAC · job-test-sandbox`, or a red
-`GUARD OFF · MAC · job-test-sandbox` without the shield when the guard is off. See docs/reference.md, Guardrails / Layer 3.
+prompt while you are in this repo: `🛡 GUARD ON · MAC · docker-test-sandbox`, or a red
+`GUARD OFF · MAC · docker-test-sandbox` without the shield when the guard is off. See docs/reference.md, Guardrails / Layer 3.
 
 ## Task 6 — Keep Claude from cloning or unpacking, always
 
@@ -119,7 +119,7 @@ which is local-only (your global git ignore excludes it), so create it once per 
 
 Claude Code may ask you to review a new or changed hook (`/hooks`) or need a restart before
 it takes effect. Check: ask Claude to run `unzip -l x.zip`; it must be refused with
-"Blocked by the job-test-sandbox intake rule". A single `bin/sandbox new <firm> <zip>` call
+"Blocked by the docker-test-sandbox intake rule". A single `bin/sandbox new <firm> <zip>` call
 is allowed: it streams the zip into the volume without unpacking it on the Mac. Finder
 (double-clicking a zip) cannot be blocked by any script; README Rule 1 covers it.
 
@@ -127,7 +127,7 @@ is allowed: it streams the zip into the volume without unpacking it on the Mac. 
 
 **Who:** 🖥 you (these call `docker` directly, which the guard does not let Claude do). A
 project `acme` must exist and be running for checks 3–6: 🖥 `sandbox new acme
-https://github.com/agenticDraft/job-test-sandbox.git`, write `Verdict: Green` into
+https://github.com/agenticDraft/docker-test-sandbox.git`, write `Verdict: Green` into
 `work/acme/scan.md`, `sandbox up acme`, run the checks, then `sandbox rm acme`.
 
 Run once after Tasks 1-6, and again whenever the image or scripts change. Every line must

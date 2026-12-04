@@ -7,3 +7,4 @@ docs/superpowers
 
 .DS_Store
 .history
+.playwright-mcp/

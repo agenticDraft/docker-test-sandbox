@@ -48,12 +48,12 @@ the steps; read them before changing anything.
 - Repo is **public**: https://github.com/agenticDraft/docker-test-sandbox. Never commit
   anything from `work/` or other private material.
 - Published runbook: https://claude.ai/artifact/UWkpPwJFb8eS7iGJx8uDtK — source is
-  `.claude/artifacts/job-test-sandbox.html` (gitignored). To update that same URL from a
+  `.claude/artifacts/docker-test-sandbox.html` (gitignored). To update that same URL from a
   new session, publish with `url` set to it; publishing the path alone creates a new artifact.
 
 ## Rules for Claude
 
-- **Whenever you change `README.md`, update `.claude/artifacts/job-test-sandbox.html` in the
+- **Whenever you change `README.md`, update `.claude/artifacts/docker-test-sandbox.html` in the
   same task** (the matching section, same wording) and republish it to the runbook URL above.
   The page mirrors the README; a README edit without it leaves the published page stale.
 - **Never start or `cd` into a test repo, and never run anything from one.** Test code
@@ -92,3 +92,13 @@ the steps; read them before changing anything.
 - Commit messages must be plain ASCII words (no `..`, no word in the message starting with
   `-`, no absolute paths, no non-ASCII), because the guard checks every word of the command.
 - `work/` is private (it reveals where Zoran applied) and must stay gitignored.
+- **USB flash drive or external disk** ("scan the flash drive", "skeniraj fleshku"): use the
+  `flash-drive-scan` skill; the steps are in README.md, "Checking a USB flash drive". Claude never
+  reads, opens, previews, copies or runs anything on the drive, and never touches `/Volumes`
+  itself: guard.sh refuses it, and the guard stays on. Zoran types each command with the `!`
+  prefix (`diskutil list external`, remount `readOnly`, `mount | grep`, `ls -laR`, `xattr -l`)
+  and Claude reads the pasted output. Stop if `mount` does not show `read-only`. Never unzip or
+  open a `.docx`, `.xlsx`, `.jar` or PDF from the drive on the Mac. Answer with a
+  Green, Question or Red verdict in chat. A ClamAV scan is unverified (README.md says so);
+  do not offer it as a verdict until docs.clamav.net is checked and the signature database is
+  shown to be loaded.

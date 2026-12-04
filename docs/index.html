@@ -223,7 +223,7 @@ a.cmd:hover { background: rgba(85, 232, 255, .14); }
       <li class="row key"><div><h3>Claude Code in this repo — work on the test project</h3><p>Say what you want and Claude runs <code>sandbox</code> for you. <code>scan &lt;firm&gt;</code> reads the code with no network and the volume read-only and writes <code>work/&lt;firm&gt;/scan.md</code>. "Run the tests in &lt;firm&gt;" and "fix the failing test in &lt;firm&gt;" use <code>exec</code> and <code>apply</code> (a patch; you see the diff).</p><p>Also <code>new</code> (public repo only), <code>up</code>, <code>export</code>, <code>stop</code>. <code>rm</code> and starting a <code>Question</code> verdict ask you first.</p></div></li>
       <li class="row key"><div><h3>code-server terminal in the browser — you</h3><p><code>npm ci</code>, <code>npm run dev</code>. The only place the test's code runs, inside the container.</p></div></li>
     </ul>
-    <p class="prose" style="margin-top:1.6rem"><strong>Two things hold in all three.</strong> The test's code never runs on the Mac. And Claude starts in this repo, never inside a test folder, with the guard on (<code>guard-status</code> must say <code>GUARD IS ON</code>). The prompt tells you where you are: <code>🛡 GUARD ON · MAC · job-test-sandbox</code> is the Mac, <code>🧪 SANDBOX &lt;firm&gt;</code> on orange is the container. Step by step: USER-GUIDE.md.</p>
+    <p class="prose" style="margin-top:1.6rem"><strong>Two things hold in all three.</strong> The test's code never runs on the Mac. And Claude starts in this repo, never inside a test folder, with the guard on (<code>guard-status</code> must say <code>GUARD IS ON</code>). The prompt tells you where you are: <code>🛡 GUARD ON · MAC · docker-test-sandbox</code> is the Mac, <code>🧪 SANDBOX &lt;firm&gt;</code> on orange is the container. Step by step: USER-GUIDE.md.</p>
   </section>
 
   <section class="section alt" id="claude">
@@ -331,7 +331,7 @@ flowchart LR
     DF["boilerplate/Dockerfile"]
     SCAN["work/&lt;firm&gt;/scan.md"]
     OUT["work/&lt;firm&gt;/out/"]
-    CC["Claude Code<br/>(in job-test-sandbox)"]
+    CC["Claude Code<br/>(in docker-test-sandbox)"]
     BR["Sandbox browser profile"]
   end
   subgraph VM["OrbStack Linux VM"]

@@ -61,10 +61,10 @@ assert_eq "sandbox function runs bin/sandbox" "🛡 sandbox: none" "$OUT"
 
 # The prompt label follows the guard state; the shield shows only while the guard is on.
 zr "JTS_CLAUDE_DIR='$C'; PROMPT='> '; _jts_prompt; print -r -- \"\$PROMPT\"" "$ROOT"
-assert_contains "guard on: prompt says GUARD ON" "GUARD ON · MAC · job-test-sandbox" "$OUT"
+assert_contains "guard on: prompt says GUARD ON" "GUARD ON · MAC · docker-test-sandbox" "$OUT"
 assert_contains "guard on: prompt has the shield" "🛡" "$OUT"
 zr "JTS_CLAUDE_DIR='$C'; guard-off >/dev/null; PROMPT='> '; _jts_prompt; print -r -- \"\$PROMPT\"" "$ROOT"
-assert_contains "guard off: prompt says GUARD OFF" "GUARD OFF · MAC · job-test-sandbox" "$OUT"
+assert_contains "guard off: prompt says GUARD OFF" "GUARD OFF · MAC · docker-test-sandbox" "$OUT"
 assert_not_contains "guard off: prompt has no shield" "🛡" "$OUT"
 zr "JTS_CLAUDE_DIR='$C'; guard-on >/dev/null; PROMPT='> '; _jts_prompt; guard-off >/dev/null; _jts_prompt; print -r -- \"\$PROMPT\"" "$ROOT"
 assert_not_contains "label swaps when the state changes" "GUARD ON" "$OUT"

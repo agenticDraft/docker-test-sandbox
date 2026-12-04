@@ -1,6 +1,6 @@
 ---
 name: job-test-scan
-description: Read-only security scan of an untrusted take-home job test that lives in a Docker volume jt-<firm> in the job-test-sandbox repo. Reads the code only through `bin/sandbox scan`, checks install hooks, dependencies and lockfile hosts, .npmrc/.yarnrc, editor autoruns, executing config files, odd files and prompt injection, then writes work/<firm>/scan.md with a single Verdict line (Green, Question or Red) that `sandbox up` reads. Use this whenever the user says "scan <firm>", "scan job test <firm>", "skeniraj <firm>", "check/vet/review the acme test", "is <firm>'s repo safe", or asks for a verdict before `sandbox up`, even if they do not say "scan".
+description: Read-only security scan of an untrusted take-home job test that lives in a Docker volume jt-<firm> in the docker-test-sandbox repo. Reads the code only through `bin/sandbox scan`, checks install hooks, dependencies and lockfile hosts, .npmrc/.yarnrc, editor autoruns, executing config files, odd files and prompt injection, then writes work/<firm>/scan.md with a single Verdict line (Green, Question or Red) that `sandbox up` reads. Use this whenever the user says "scan <firm>", "scan job test <firm>", "skeniraj <firm>", "check/vet/review the acme test", "is <firm>'s repo safe", or asks for a verdict before `sandbox up`, even if they do not say "scan".
 ---
 
 # job-test-scan

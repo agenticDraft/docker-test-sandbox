@@ -69,7 +69,7 @@ on the allowlist is refused with a message.
 *Scope, on and off.* **Who:** 🖥 you only. Claude cannot switch the guard; it can only remind you.
 
 - **Scope.** The hook is registered in this repo's `.claude/settings.json`, so it applies only
-  when Claude Code runs in `job-test-sandbox/`. Claude in your other projects never sees it.
+  when Claude Code runs in `docker-test-sandbox/`. Claude in your other projects never sees it.
   Your own terminal is not affected at all.
 - **On (the normal state).** `.claude/settings.json` exists. Claude Code loads it
   automatically when it starts in this repo, and picks up the change in a running session
@@ -87,7 +87,7 @@ on the allowlist is refused with a message.
   not a Claude Code hook, because it must run before Claude Code reads its settings. To start
   a maintenance session with the guard off: 🖥 `guard-off`, then `command claude`.
 - **Check.** 💬 "run cat /etc/hosts". With the guard on it is refused with
-  "Blocked by the job-test-sandbox guard".
+  "Blocked by the docker-test-sandbox guard".
 - **Safety net.** While the guard is off, `bin/sandbox` refuses `new`, `scan`, `up`, `exec`,
   `apply` and `export` when Claude runs them (it sees `CLAUDECODE=1`) with "the guard is off".
   `status`, `build`, `stop` and `rm` keep working. From your own terminal nothing is blocked.
@@ -199,12 +199,12 @@ first.
 
 ### Task 1 — Ask for the scan
 
-**Who:** 🖥 you start Claude Code in this repo (`cd ~/github/agenticDraft/job-test-sandbox &&
+**Who:** 🖥 you start Claude Code in this repo (`cd ~/github/agenticDraft/docker-test-sandbox &&
 claude`), check the guard is on (statusline shows `🛡 sandbox: …`), then 💬 "scan acme".
 💬 Claude runs only `bin/sandbox scan acme <read command>`, one per call, and writes
 `work/acme/scan.md`. You read `scan.md` and the verdict Claude reports.
 
-Start Claude Code in **`job-test-sandbox/`** (this repo), never in a test repo, and say:
+Start Claude Code in **`docker-test-sandbox/`** (this repo), never in a test repo, and say:
 "scan job test `acme`". Starting Claude inside the test repo would load that repo's
 `CLAUDE.md`, `.claude/settings.json` (which can contain hooks that run commands) and MCP
 config. Claude Code asks for trust on a new folder, but the safe move is to never be there.
@@ -393,7 +393,7 @@ Send the zip, or push the bundle from the Mac **in a terminal only**. Clone the 
 **outside this repo**, never inside it:
 
 ```bash
-cd ~ && git clone ~/github/agenticDraft/job-test-sandbox/work/acme/out/acme.bundle acme-push
+cd ~ && git clone ~/github/agenticDraft/docker-test-sandbox/work/acme/out/acme.bundle acme-push
 cd acme-push && git push <their-remote>
 ```
 
